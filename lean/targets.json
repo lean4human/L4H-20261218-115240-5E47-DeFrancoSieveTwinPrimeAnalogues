@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-115240-5E47-DeFrancoSieveTwinPrimeAnalogues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "004b57a8d9fa0f15207e70e560f2e36f301469cbd3f2b0b3ff4fb993de4db453",
+      "source": {
+        "revision": "fc87be1e615ef7df3d37d067d513b980b97f8c5b",
+        "path": "README.md",
+        "sha256": "3059bfd35f4141e24a4a14db53a1655cf38662c09e8871a85710245eb96cc823",
+        "authors": [
+          "Mario DeFranco"
+        ],
+        "locator": "arXiv:2612.20192v1, Section 5.2, “Twin primes,” printed pp. 17–18, initial sieve and recurrence, literal prime pair in each closed interval, and prime indicator for pairs retained by the next sieve stage.",
+        "prior_credit": "Mario DeFranco posed the questions in Section 5.2. At Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d, the declaration exists_twin_prime_analogue supplies a strictly interior pair of surviving primes for every admissible seed list and positive stage, and gives the prime indicator value one. The interior pair supplies both requested prime existences under the original closed interval convention."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every list of integers $(k_1,\\ldots,k_m)$ with $m\\ge 2$ and $k_j>1$ for each $j$, and every integer $i\\ge 1$, does the sieve below have a twin-prime analogue $(p,q)$ in $[M_i,M_{i+1}]$?\n\nFor the same inputs, is the Boolean prime indicator always one? It is one exactly when there is a twin-prime analogue in that interval with both $p$ and $q$ in $B_{i+1}$. In both questions the interval condition is $M_i\\le q\\le M_{i+1}$.",
+          "title": "Does every DeFranco sieve interval contain a twin-prime analogue?",
+          "value": "The formal statement preserves seed multiplicities in the modulus and the signed integer offsets. It makes the second-coordinate interval rule and the requirement that both primes survive for the indicator explicit."
+        },
+        "zh": {
+          "statement": "对于任意整数列表 $(k_1,\\ldots,k_m)$，若 $m\\ge 2$ 且每个 $j$ 均满足 $k_j>1$，那么对每个整数 $i\\ge 1$，下述筛法的区间 $[M_i,M_{i+1}]$ 内是否都存在一个孪生素数类比对 $(p,q)$？\n\n对于同样的输入，素数对的布尔指示函数是否恒等于一？它等于一，当且仅当该区间内存在一个孪生素数类比对，且 $p$ 和 $q$ 都属于 $B_{i+1}$。两问的区间条件均为 $M_i\\le q\\le M_{i+1}$。",
+          "title": "DeFranco 筛法的每个区间内都有孪生素数类比对吗？",
+          "value": "形式化陈述保留初始列表元素在模数乘积中的重数以及带符号的整数偏移量，并明确规定区间只检验第二个坐标，素数对指示函数要求两个素数都通过筛选。"
+        }
+      }
+    }
+  }
 }
