@@ -1,0 +1,237 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every list of integers $(k_1,\\ldots,k_m)$ with $m\\ge 2$ and $k_j>1$ for each $j$",
+      "id": "admissible-seeds-en",
+      "lean_fragment": "def DeFrancoSieveTarget.Admissible (ks : List ℕ) : Prop :=\n  2 ≤ ks.length ∧ ∀ k ∈ ks, 1 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对于任意整数列表 $(k_1,\\ldots,k_m)$，若 $m\\ge 2$ 且每个 $j$ 均满足 $k_j>1$",
+      "id": "admissible-seeds-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.Admissible (ks : List ℕ) : Prop :=\n  2 ≤ ks.length ∧ ∀ k ∈ ks, 1 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every list of integers $(k_1,\\ldots,k_m)$ with $m\\ge 2$ and $k_j>1$ for each $j$, and every integer $i\\ge 1$",
+      "id": "every-positive-stage-en",
+      "lean_fragment": "  ∀ (ks : List ℕ) (i : ℕ), DeFrancoSieveTarget.Admissible ks → 1 ≤ i →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对于任意整数列表 $(k_1,\\ldots,k_m)$，若 $m\\ge 2$ 且每个 $j$ 均满足 $k_j>1$，那么对每个整数 $i\\ge 1$",
+      "id": "every-positive-stage-zh",
+      "lean_fragment": "  ∀ (ks : List ℕ) (i : ℕ), DeFrancoSieveTarget.Admissible ks → 1 ≤ i →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seed list can repeat entries. The set $S_1$ contains the distinct entries, and the product for $M_1$ uses every list entry with its multiplicity.",
+      "id": "seed-set-and-product-en",
+      "lean_fragment": "def DeFrancoSieveTarget.initial (ks : List ℕ) : DeFrancoSieveTarget.Stage :=\n  let a := Finset.Icc 1 ks.prod \\ ks.toFinset\n  ⟨ks.prod, a, DeFrancoSieveTarget.sift a ks.toFinset⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "初始列表允许重复项。集合 $S_1$ 只保留不同的元素，计算 $M_1$ 时则按列表中每个元素的重数计入乘积。",
+      "id": "seed-set-and-product-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.initial (ks : List ℕ) : DeFrancoSieveTarget.Stage :=\n  let a := Finset.Icc 1 ks.prod \\ ks.toFinset\n  ⟨ks.prod, a, DeFrancoSieveTarget.sift a ks.toFinset⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The seed list can repeat entries. The set $S_1$ contains the distinct entries, and the product for $M_1$ uses every list entry with its multiplicity.\n\n$$\nS_1=\\{k_j:1\\le j\\le m\\},\\qquad\nM_0=1,\\qquad M_1=\\prod_{j=1}^{m}k_j.\n$$",
+      "id": "modulus-index-en",
+      "lean_fragment": "def DeFrancoSieveTarget.stage (ks : List ℕ) : ℕ → DeFrancoSieveTarget.Stage\n  | 0 => DeFrancoSieveTarget.initial ks\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).next\n\ndef DeFrancoSieveTarget.M (ks : List ℕ) : ℕ → ℕ\n  | 0 => 1\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).modulus\n\ndef DeFrancoSieveTarget.A (ks : List ℕ) : ℕ → Finset ℕ\n  | 0 => ∅\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).A\n\ndef DeFrancoSieveTarget.B (ks : List ℕ) : ℕ → Finset ℕ\n  | 0 => ∅\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "初始列表允许重复项。集合 $S_1$ 只保留不同的元素，计算 $M_1$ 时则按列表中每个元素的重数计入乘积。\n\n$$\nS_1=\\{k_j:1\\le j\\le m\\},\\qquad\nM_0=1,\\qquad M_1=\\prod_{j=1}^{m}k_j.\n$$",
+      "id": "modulus-index-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.stage (ks : List ℕ) : ℕ → DeFrancoSieveTarget.Stage\n  | 0 => DeFrancoSieveTarget.initial ks\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).next\n\ndef DeFrancoSieveTarget.M (ks : List ℕ) : ℕ → ℕ\n  | 0 => 1\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).modulus\n\ndef DeFrancoSieveTarget.A (ks : List ℕ) : ℕ → Finset ℕ\n  | 0 => ∅\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).A\n\ndef DeFrancoSieveTarget.B (ks : List ℕ) : ℕ → Finset ℕ\n  | 0 => ∅\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $S$ of positive integers, write $\\mathbb{N}S$ for its positive integer multiples. The first sieve stage is given by the following formulas.\n\n$$\n\\mathbb{N}S=\\{cs:c\\in\\mathbb{Z},\\ c\\ge 1,\\ s\\in S\\},\\qquad\nA_1=([1,M_1]\\cap\\mathbb{Z})\\setminus S_1,\\qquad\nB_1=A_1\\setminus(\\mathbb{N}S_1).\n$$",
+      "id": "positive-multiples-en",
+      "lean_fragment": "def DeFrancoSieveTarget.PositiveMultiple (seeds : Finset ℕ) (x : ℤ) : Prop :=\n  ∃ k ∈ seeds, ∃ c : ℤ, 1 ≤ c ∧ x = c * (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对正整数集合 $S$，记 $\\mathbb{N}S$ 为其中元素的正整数倍所成的集合。筛法的第一阶段由下式给出。\n\n$$\n\\mathbb{N}S=\\{cs:c\\in\\mathbb{Z},\\ c\\ge 1,\\ s\\in S\\},\\qquad\nA_1=([1,M_1]\\cap\\mathbb{Z})\\setminus S_1,\\qquad\nB_1=A_1\\setminus(\\mathbb{N}S_1).\n$$",
+      "id": "positive-multiples-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.PositiveMultiple (seeds : Finset ℕ) (x : ℤ) : Prop :=\n  ∃ k ∈ seeds, ∃ c : ℤ, 1 ≤ c ∧ x = c * (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first sieve stage is given by the following formulas.\n\n$$\n\\mathbb{N}S=\\{cs:c\\in\\mathbb{Z},\\ c\\ge 1,\\ s\\in S\\},\\qquad\nA_1=([1,M_1]\\cap\\mathbb{Z})\\setminus S_1,\\qquad\nB_1=A_1\\setminus(\\mathbb{N}S_1).\n$$",
+      "id": "initial-sieve-en",
+      "lean_fragment": "def DeFrancoSieveTarget.initial (ks : List ℕ) : DeFrancoSieveTarget.Stage :=\n  let a := Finset.Icc 1 ks.prod \\ ks.toFinset\n  ⟨ks.prod, a, DeFrancoSieveTarget.sift a ks.toFinset⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "筛法的第一阶段由下式给出。\n\n$$\n\\mathbb{N}S=\\{cs:c\\in\\mathbb{Z},\\ c\\ge 1,\\ s\\in S\\},\\qquad\nA_1=([1,M_1]\\cap\\mathbb{Z})\\setminus S_1,\\qquad\nB_1=A_1\\setminus(\\mathbb{N}S_1).\n$$",
+      "id": "initial-sieve-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.initial (ks : List ℕ) : DeFrancoSieveTarget.Stage :=\n  let a := Finset.Icc 1 ks.prod \\ ks.toFinset\n  ⟨ks.prod, a, DeFrancoSieveTarget.sift a ks.toFinset⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first sieve stage is given by the following formulas.\n\n$$\n\\mathbb{N}S=\\{cs:c\\in\\mathbb{Z},\\ c\\ge 1,\\ s\\in S\\},\\qquad\nA_1=([1,M_1]\\cap\\mathbb{Z})\\setminus S_1,\\qquad\nB_1=A_1\\setminus(\\mathbb{N}S_1).\n$$",
+      "id": "sieve-filter-en",
+      "lean_fragment": "def DeFrancoSieveTarget.sift (A divisors : Finset ℕ) : Finset ℕ :=\n  A.filter fun x => ∀ k ∈ divisors, ¬ k ∣ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "筛法的第一阶段由下式给出。\n\n$$\n\\mathbb{N}S=\\{cs:c\\in\\mathbb{Z},\\ c\\ge 1,\\ s\\in S\\},\\qquad\nA_1=([1,M_1]\\cap\\mathbb{Z})\\setminus S_1,\\qquad\nB_1=A_1\\setminus(\\mathbb{N}S_1).\n$$",
+      "id": "sieve-filter-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.sift (A divisors : Finset ℕ) : Finset ℕ :=\n  A.filter fun x => ∀ k ∈ divisors, ¬ k ∣ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $i\\ge 1$, use the recursion below.\n\n$$\n\\begin{aligned}\nM_{i+1}&=M_i\\prod_{b\\in B_i}b,\\\\\nA_{i+1}&=\\{b+rM_i:b\\in B_i,\\ r\\in\\mathbb{Z},\\ 0\\le r<M_{i+1}/M_i\\},\\\\\nB_{i+1}&=A_{i+1}\\setminus\\bigl(\\mathbb{N}(B_i\\setminus\\{1\\})\\bigr).\n\\end{aligned}\n$$",
+      "id": "literal-recursion-en",
+      "lean_fragment": "def DeFrancoSieveTarget.Stage.next (s : DeFrancoSieveTarget.Stage) :\n    DeFrancoSieveTarget.Stage :=\n  let modulus := s.modulus * s.B.prod id\n  let a := Finset.image₂ (fun b r => b + r * s.modulus) s.B\n    (Finset.range (modulus / s.modulus))\n  ⟨modulus, a, DeFrancoSieveTarget.sift a (s.B.erase 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $i\\ge 1$，按下式递推。\n\n$$\n\\begin{aligned}\nM_{i+1}&=M_i\\prod_{b\\in B_i}b,\\\\\nA_{i+1}&=\\{b+rM_i:b\\in B_i,\\ r\\in\\mathbb{Z},\\ 0\\le r<M_{i+1}/M_i\\},\\\\\nB_{i+1}&=A_{i+1}\\setminus\\bigl(\\mathbb{N}(B_i\\setminus\\{1\\})\\bigr).\n\\end{aligned}\n$$",
+      "id": "literal-recursion-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.Stage.next (s : DeFrancoSieveTarget.Stage) :\n    DeFrancoSieveTarget.Stage :=\n  let modulus := s.modulus * s.B.prod id\n  let a := Finset.image₂ (fun b r => b + r * s.modulus) s.B\n    (Finset.range (modulus / s.modulus))\n  ⟨modulus, a, DeFrancoSieveTarget.sift a (s.B.erase 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A twin-prime analogue at stage $i$ is a pair of primes $(p,q)$ satisfying the following conditions for some positive integers $r,t_1,t_2$.\n\n$$\n\\begin{gathered}\np\\in A_i\\cup A_{i+1},\\qquad q\\in A_{i+1},\\\\\np=rM_1-t_1,\\qquad q=rM_1+t_2,\\qquad t_2-t_1<M_1,\\\\\nt_2\\notin\\mathbb{N}S_1,\\qquad M_1-t_1\\notin\\mathbb{N}S_1.\n\\end{gathered}\n$$",
+      "id": "prime-and-candidate-membership-en",
+      "lean_fragment": "def DeFrancoSieveTarget.TwinPrimeAnalogue (ks : List ℕ) (i p q : ℕ) : Prop :=\n  p.Prime ∧ q.Prime ∧\n  p ∈ DeFrancoSieveTarget.A ks i ∪ DeFrancoSieveTarget.A ks (i + 1) ∧\n  q ∈ DeFrancoSieveTarget.A ks (i + 1) ∧\n  ∃ r t₁ t₂ : ℤ, DeFrancoSieveTarget.Witness ks p q r t₁ t₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "第 $i$ 阶段的孪生素数类比对是指一对素数 $(p,q)$，存在正整数 $r,t_1,t_2$，使下列条件成立。\n\n$$\n\\begin{gathered}\np\\in A_i\\cup A_{i+1},\\qquad q\\in A_{i+1},\\\\\np=rM_1-t_1,\\qquad q=rM_1+t_2,\\qquad t_2-t_1<M_1,\\\\\nt_2\\notin\\mathbb{N}S_1,\\qquad M_1-t_1\\notin\\mathbb{N}S_1.\n\\end{gathered}\n$$",
+      "id": "prime-and-candidate-membership-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.TwinPrimeAnalogue (ks : List ℕ) (i p q : ℕ) : Prop :=\n  p.Prime ∧ q.Prime ∧\n  p ∈ DeFrancoSieveTarget.A ks i ∪ DeFrancoSieveTarget.A ks (i + 1) ∧\n  q ∈ DeFrancoSieveTarget.A ks (i + 1) ∧\n  ∃ r t₁ t₂ : ℤ, DeFrancoSieveTarget.Witness ks p q r t₁ t₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A twin-prime analogue at stage $i$ is a pair of primes $(p,q)$ satisfying the following conditions for some positive integers $r,t_1,t_2$.\n\n$$\n\\begin{gathered}\np\\in A_i\\cup A_{i+1},\\qquad q\\in A_{i+1},\\\\\np=rM_1-t_1,\\qquad q=rM_1+t_2,\\qquad t_2-t_1<M_1,\\\\\nt_2\\notin\\mathbb{N}S_1,\\qquad M_1-t_1\\notin\\mathbb{N}S_1.\n\\end{gathered}\n$$",
+      "id": "positive-integer-witness-en",
+      "lean_fragment": "def DeFrancoSieveTarget.Witness (ks : List ℕ) (p q : ℕ) (r t₁ t₂ : ℤ) : Prop :=\n  0 < r ∧ 0 < t₁ ∧ 0 < t₂ ∧\n  (p : ℤ) = r * (DeFrancoSieveTarget.M ks 1 : ℤ) - t₁ ∧\n  (q : ℤ) = r * (DeFrancoSieveTarget.M ks 1 : ℤ) + t₂ ∧\n  t₂ - t₁ < (DeFrancoSieveTarget.M ks 1 : ℤ) ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset t₂ ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset ((DeFrancoSieveTarget.M ks 1 : ℤ) - t₁)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "第 $i$ 阶段的孪生素数类比对是指一对素数 $(p,q)$，存在正整数 $r,t_1,t_2$，使下列条件成立。\n\n$$\n\\begin{gathered}\np\\in A_i\\cup A_{i+1},\\qquad q\\in A_{i+1},\\\\\np=rM_1-t_1,\\qquad q=rM_1+t_2,\\qquad t_2-t_1<M_1,\\\\\nt_2\\notin\\mathbb{N}S_1,\\qquad M_1-t_1\\notin\\mathbb{N}S_1.\n\\end{gathered}\n$$",
+      "id": "positive-integer-witness-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.Witness (ks : List ℕ) (p q : ℕ) (r t₁ t₂ : ℤ) : Prop :=\n  0 < r ∧ 0 < t₁ ∧ 0 < t₂ ∧\n  (p : ℤ) = r * (DeFrancoSieveTarget.M ks 1 : ℤ) - t₁ ∧\n  (q : ℤ) = r * (DeFrancoSieveTarget.M ks 1 : ℤ) + t₂ ∧\n  t₂ - t₁ < (DeFrancoSieveTarget.M ks 1 : ℤ) ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset t₂ ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset ((DeFrancoSieveTarget.M ks 1 : ℤ) - t₁)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both subtractions in $t_2-t_1$ and $M_1-t_1$ are in $\\mathbb{Z}$.",
+      "id": "signed-difference-and-exclusions-en",
+      "lean_fragment": "  t₂ - t₁ < (DeFrancoSieveTarget.M ks 1 : ℤ) ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset t₂ ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset ((DeFrancoSieveTarget.M ks 1 : ℤ) - t₁)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$t_2-t_1$ 和 $M_1-t_1$ 都在整数 $\\mathbb{Z}$ 中计算。",
+      "id": "signed-difference-and-exclusions-zh",
+      "lean_fragment": "  t₂ - t₁ < (DeFrancoSieveTarget.M ks 1 : ℤ) ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset t₂ ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset ((DeFrancoSieveTarget.M ks 1 : ℤ) - t₁)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In both questions the interval condition is $M_i\\le q\\le M_{i+1}$.",
+      "id": "closed-second-coordinate-interval-en",
+      "lean_fragment": "def DeFrancoSieveTarget.InInterval (ks : List ℕ) (i q : ℕ) : Prop :=\n  q ∈ Finset.Icc (DeFrancoSieveTarget.M ks i) (DeFrancoSieveTarget.M ks (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两问的区间条件均为 $M_i\\le q\\le M_{i+1}$。",
+      "id": "closed-second-coordinate-interval-zh",
+      "lean_fragment": "def DeFrancoSieveTarget.InInterval (ks : List ℕ) (i q : ℕ) : Prop :=\n  q ∈ Finset.Icc (DeFrancoSieveTarget.M ks i) (DeFrancoSieveTarget.M ks (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every list of integers $(k_1,\\ldots,k_m)$ with $m\\ge 2$ and $k_j>1$ for each $j$, and every integer $i\\ge 1$, does the sieve below have a twin-prime analogue $(p,q)$ in $[M_i,M_{i+1}]$?",
+      "id": "prime-existence-every-interval-en",
+      "lean_fragment": "    (∃ p q : ℕ, DeFrancoSieveTarget.TwinPrimeAnalogue ks i p q ∧\n      DeFrancoSieveTarget.InInterval ks i q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对于任意整数列表 $(k_1,\\ldots,k_m)$，若 $m\\ge 2$ 且每个 $j$ 均满足 $k_j>1$，那么对每个整数 $i\\ge 1$，下述筛法的区间 $[M_i,M_{i+1}]$ 内是否都存在一个孪生素数类比对 $(p,q)$？",
+      "id": "prime-existence-every-interval-zh",
+      "lean_fragment": "    (∃ p q : ℕ, DeFrancoSieveTarget.TwinPrimeAnalogue ks i p q ∧\n      DeFrancoSieveTarget.InInterval ks i q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the same inputs, is the Boolean prime indicator always one? It is one exactly when there is a twin-prime analogue in that interval with both $p$ and $q$ in $B_{i+1}$. In both questions the interval condition is $M_i\\le q\\le M_{i+1}$.",
+      "id": "prime-indicator-one-en",
+      "lean_fragment": "    (∃ p q : ℕ, DeFrancoSieveTarget.TwinPrimeAnalogue ks i p q ∧\n      p ∈ DeFrancoSieveTarget.B ks (i + 1) ∧ q ∈ DeFrancoSieveTarget.B ks (i + 1) ∧\n      DeFrancoSieveTarget.InInterval ks i q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对于同样的输入，素数对的布尔指示函数是否恒等于一？它等于一，当且仅当该区间内存在一个孪生素数类比对，且 $p$ 和 $q$ 都属于 $B_{i+1}$。两问的区间条件均为 $M_i\\le q\\le M_{i+1}$。",
+      "id": "prime-indicator-one-zh",
+      "lean_fragment": "    (∃ p q : ℕ, DeFrancoSieveTarget.TwinPrimeAnalogue ks i p q ∧\n      p ∈ DeFrancoSieveTarget.B ks (i + 1) ∧ q ∈ DeFrancoSieveTarget.B ks (i + 1) ∧\n      DeFrancoSieveTarget.InInterval ks i q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b32a43025372e046527b5ca69c848cd856313b47",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement retains repeated seed entries in the modulus product and preserves the integer offset conditions. It applies to every permitted seed list and positive stage. It makes the closed interval test on the second prime and the survival of both primes for the indicator explicit.",
+      "credit": "Mario DeFranco posed these questions in the twin primes subsection of his paper. The fixed Trureturing proof supplies a pair of surviving primes strictly inside every permitted interval and establishes that the prime indicator is always one.",
+      "motivation": "DeFranco asks whether a sieve built by repeatedly multiplying its modulus by the surviving numbers grows fast enough to contain a pair of primes of the stated kind in every interval. He also asks when the indicator for a pair retained by the next sieve is one.",
+      "statement": "For every list of integers $(k_1,\\ldots,k_m)$ with $m\\ge 2$ and $k_j>1$ for each $j$, and every integer $i\\ge 1$, does the sieve below have a twin-prime analogue $(p,q)$ in $[M_i,M_{i+1}]$?\n\nFor the same inputs, is the Boolean prime indicator always one? It is one exactly when there is a twin-prime analogue in that interval with both $p$ and $q$ in $B_{i+1}$. In both questions the interval condition is $M_i\\le q\\le M_{i+1}$.",
+      "title": "Does every DeFranco sieve interval contain a twin-prime analogue?"
+    },
+    "zh": {
+      "contribution": "形式化陈述保留初始列表元素在模数乘积中的重数，并保持整数偏移量条件。它涵盖每个允许列表和正阶段，明确闭区间检验第二个素数，并要求指示函数的两个素数都通过下一阶段筛选。",
+      "credit": "马里奥德弗兰科在论文的孪生素数小节提出这些问题。固定的 Trureturing 证明在每个允许区间内给出严格位于内部且均被保留的两个素数，并证明素数指示函数恒为一。",
+      "motivation": "德弗兰科研究一种通过不断将模数乘以筛选后保留的数而增长的筛法，询问其增长是否足够快，使每个区间都含有符合定义的素数对。他还询问下一阶段保留这类素数对的指示函数何时为一。",
+      "statement": "对于任意整数列表 $(k_1,\\ldots,k_m)$，若 $m\\ge 2$ 且每个 $j$ 均满足 $k_j>1$，那么对每个整数 $i\\ge 1$，下述筛法的区间 $[M_i,M_{i+1}]$ 内是否都存在一个孪生素数类比对 $(p,q)$？\n\n对于同样的输入，素数对的布尔指示函数是否恒等于一？它等于一，当且仅当该区间内存在一个孪生素数类比对，且 $p$ 和 $q$ 都属于 $B_{i+1}$。两问的区间条件均为 $M_i\\le q\\le M_{i+1}$。",
+      "title": "DeFranco 筛法的每个区间内都有孪生素数类比对吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-115240-5E47-DeFrancoSieveTwinPrimeAnalogues",
+  "review_scope": {
+    "boundary_cases": "The minimum seed product is four, occurring exactly for the two-entry list [2,2]. The first positive stage is included. The zero modulus index is explicitly one and the internal stage index zero stores the first sieve. The interval is closed at both ends on the second prime. The shift range excludes its upper endpoint. The witness inequalities are strict, and the signed difference may be negative. One is excluded from the next sieve's divisors.\n\n最小初始乘积为四，恰由双元素列表 [2,2] 取得。第一正阶段包含在内。模数下标零显式取一，内部阶段下标零存储第一阶段。闭区间两端均可取，检验第二素数。平移范围排除上端点，见证不等式为严格不等式，带符号差值可为负。下一阶段筛选除数排除一。",
+    "correspondence": {
+      "conclusion": "For every admitted input the target conjoins existence of a prime analogue with its second prime in the closed sieve interval and existence of a prime analogue in that interval whose two primes both survive in the next stage. The latter is equivalent to the prime indicator being one. The fixed theorem actually supplies a single witness with both primes strictly interior and retained, and proves the Boolean value true. https://arxiv.org/pdf/2612.20192v1#page=18 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L468-L476\n\n对每组合法输入，目标合取两项存在性。第一项为第二素数位于闭筛法区间内的素数类比对，第二项还要求两个素数均通过下一阶段筛选。后者等价于素数指示函数为一。固定定理实际给出一个两个素数都严格位于区间内部且都被保留的共同见证，并证明布尔值为真。https://arxiv.org/pdf/2612.20192v1#page=18 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L468-L476",
+      "correspondence": "Revision 3 for problem 5E47 matches the corrected administrative record and frozen context. Both localized titles, statements, assumptions and source descriptions match that record. The frozen README and target SHA-256 match read-only retrieval at source commit b32a43025372e046527b5ca69c848cd856313b47. The target bytes also match revision one's administrative Lean input and the supplied generated and implementation targets. KaTeX 0.19.1 rendered all 52 frozen formula occurrences with strict error handling, eleven statement and fifteen assumption formulas per language. The supplied original text and HTML agree on the source formulas and both prime clauses. The pinned upstream source bytes also match read-only retrieval at f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The target and upstream definitions agree by unfolding at the initial stage and induction on Stage.next for positive stages. The supplied solution follows this transfer explicitly.\n\n题目 5E47 的修订三与校正管理记录及冻结上下文一致。两种语言的题名、题面、假设和出处说明均与管理记录一致。冻结 README 和目标的 SHA-256 与指定来源提交 b32a43025372e046527b5ca69c848cd856313b47 的只读获取字节相符。目标也与修订一管理记录中的 Lean 输入、提供的生成目标及实现目标完全相同。KaTeX 0.19.1 在严格报错模式下渲染全部 52 处冻结公式，每种语言题面十一处、假设十五处。给定原文文本和 HTML 的筛法公式及两项素数问题一致。固定上游源文件字节也与 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 的只读获取相符。目标和上游定义在第一阶段展开一致，并可对正阶段的 Stage.next 归纳保持一致。提供的解答明确执行了这一步转移。",
+      "definitions": "The source uses an indexed integer family, its distinct seed set, the indexed product and the exact initial sets and three recursive equations. Natural divisibility removes the positive multiples on positive candidates with positive divisors. The twin-prime definition uses both prescribed A memberships, primality of both coordinates and the positive integer witnesses with signed subtractions and two positive-multiple exclusions. The interval test is closed and uses the second prime. The indicator adds both next-stage B memberships. https://arxiv.org/pdf/2612.20192v1#page=18\n\n原文使用带下标整数族、去重初始集合、带重数乘积、确切初始集合及三项递推。对正候选和正除数，自然数整除筛选等价于删除正整数倍。孪生素数类比对要求两项指定的 A 成员关系、两个坐标的素性、正整数见证、带符号减法及两项正整数倍排除。闭区间检验第二个素数。指示函数另外要求两个坐标都属于下一阶段 B。https://arxiv.org/pdf/2612.20192v1#page=18",
+      "hypotheses": "All integer lists of length at least two with entries greater than one are admitted, at every integer stage at least one. Repetitions and composite seeds are admitted. The natural-number encodings are exact under these bounds. There is no restriction to a fixed pair of seeds, a finite upper stage or a prime modulus.\n\n允许长度至少为二且每个元素大于一的所有整数列表，以及每个至少为一的整数阶段。允许重复项和合数初始元素。这些范围内的自然数编码精确对应原定义域，无需限定初始元素对、阶段上界或素数模数。",
+      "reviewer": "site-review-14Ns04hqwuom8fGQgMlQNoaXdAM08wzgOPENavaYTgE",
+      "scope": "The credited source theorem covers all admissible seed lists at all positive stages for the literal published sieve and both original prime clauses. The proof uses a growth bound from the predecessor of the modulus surviving, Bertrand's postulate twice for moduli at least five, and an explicit witness for modulus four. The adjacent nonprime analogue indicator, the possible modified sieve and other further-work questions are separate source topics. The prime result also supplies an ordinary analogue witness by dropping its primality condition. The author's special two-seed identification with classical twin primes is not justified by the literal witness inequalities: the pair 7 and 19 at the first stage for seeds 2 and 3 satisfies the signed conditions and both survival requirements. Thus credit is for the literal analogue result, with no claim of the classical twin-prime conjecture. https://arxiv.org/pdf/2612.20192v1#page=18 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L387-L476\n\n署名的来源定理覆盖所有合法初始列表和所有正阶段，针对发表的字面筛法及原有两项素数问题。证明利用模数前一个整数仍保留所给的增长下界，对至少为五的模数两次应用 Bertrand 公设，并显式处理模数为四的情形。相邻的普通类比对指示函数、可插入的改进筛法及其他后续研究问题分别是独立题目。素数结果去掉素性条件也给出普通类比对见证。原文对初始元素二和三所说的经典孪生素数识别并非字面见证条件的推论，例如这两个初始元素的第一阶段素数 7 和 19 满足带符号条件及两个保留成员关系。故署名范围为字面类比对结果，经典孪生素数猜想有其独立范围。https://arxiv.org/pdf/2612.20192v1#page=18 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L387-L476",
+      "source_statement": "Mario DeFranco, On periodic sequences arising from multiplying by powers of 3, arXiv version 2612.20192v1, arXiv header dated 12 December 2026 and manuscript dated 15 December 2026. Section 5.2 begins on printed p. 17, and on p. 18 defines the original sieve, twin-prime analogue, second-coordinate interval convention and prime indicator. The frozen question asks the universal affirmative form of the author's prime existence and prime-indicator questions. https://arxiv.org/html/2612.20192v1#S5.SS2 https://arxiv.org/pdf/2612.20192v1#page=17 https://arxiv.org/pdf/2612.20192v1#page=18\n\nMario DeFranco 的论文《On periodic sequences arising from multiplying by powers of 3》，arXiv 版本 2612.20192v1，arXiv 版头日期为 2026 年 12 月 12 日，稿件日期为 12 月 15 日。第 5.2 节始于印刷页第 17 页，第 18 页定义原筛法、孪生素数类比对、第二坐标的区间约定及素数指示函数。冻结题面询问原作者这两项问题对所有允许输入是否均成立。https://arxiv.org/html/2612.20192v1#S5.SS2 https://arxiv.org/pdf/2612.20192v1#page=17 https://arxiv.org/pdf/2612.20192v1#page=18"
+    },
+    "dependencies": "Target.lean imports Mathlib for finite sets and products, divisibility, natural primes, integer arithmetic and finite intervals. The exact original recurrence is the target's own definition. The fixed upstream proof uses Bertrand's postulate and the sieve growth and survival lemmas, then the signed witness construction. Its InteriorAnalogue and primeIndicator definitions match the frozen clauses by positive-stage agreement and weakening strict order. This is a source and statement correspondence review by inspection of the fixed files. Lean kernel checking and admission remain the topic repository's formal verification responsibility. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L262-L277 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L430-L476\n\nTarget.lean 导入 Mathlib，使用有限集合及乘积、整除性、自然数素性、整数运算和有限闭区间。原有递推由目标自身定义。固定上游证明使用 Bertrand 公设、筛法增长与保留引理，再构造带符号见证。其 InteriorAnalogue 和 primeIndicator 通过正阶段定义一致性及放宽严格不等式与冻结条款对应。本次是通过检查固定文件进行的原文及陈述对应性审查。Lean 内核检验和准入由题仓负责。https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L262-L277 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L430-L476",
+    "domains": "Seed lists, sieve moduli, candidates, survivors, stage indices and primes use naturals, which cover the exact positive source domains. Shift indices are nonnegative and the quotient is exact. The witnesses and their computed differences use integers. PositiveMultiple uses an integer multiplier at least one and accepts an integer argument. All divisions in the stage recurrence have a positive denominator.\n\n初始列表、筛法模数、候选和保留集合、阶段下标及素数均采用自然数，恰好覆盖对应的原文正数域。平移下标非负且商为整商。见证及其差值使用整数。PositiveMultiple 接受整数参数，乘数至少为一。阶段递推的全部除法分母均为正。",
+    "nonvacuity": "For [2,2] at stage one, M one is four, B one is {1,3}, M two is twelve, A two is {1,3,5,7,9,11} and B two is {1,5,7,11}. The distinct primes 5 and 11 have common center 8 and offsets 3 and 3, satisfy the exclusions and both survive. In general the modulus is at least four. If it is at least five, its predecessor survives, so the next modulus is at least four times it. Bertrand's postulate supplies primes strictly between the modulus and twice it, and between twice the modulus and four times it. Both survive because their sizes exceed every factor of the next modulus. The intermediate multiple of the initial modulus gives positive witnesses. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L198-L260 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L292-L356 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L387-L456\n\n[2,2] 的第一阶段中，M 一为四，B 一为 {1,3}，M 二为十二，A 二为 {1,3,5,7,9,11}，B 二为 {1,5,7,11}。不同素数 5 与 11 共用中心 8，偏移量均为 3，满足排除条件且均保留。一般模数至少为四。模数至少为五时其前一个整数仍保留，故下一模数至少为它的四倍。Bertrand 公设分别在模数与其两倍之间、两倍与四倍之间提供严格内部的素数。两个素数都大于下一模数的各个乘积因子，因此均通过筛选。居中的初始模数倍数提供正整数见证。https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L198-L260 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L292-L356 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Arith/Primes/DeFrancoTwinPrimeAnalogue.lean#L387-L456",
+    "preparer": "site-publication-b32a43025372e046527b5ca69c848cd856313b47",
+    "reviewer": "site-review-14Ns04hqwuom8fGQgMlQNoaXdAM08wzgOPENavaYTgE",
+    "source_sha256": "d80792055c2026796c22c4ea2eedbf98f3240d4bd6a0a67f92924bd712e62078",
+    "target_digest": "004b57a8d9fa0f15207e70e560f2e36f301469cbd3f2b0b3ff4fb993de4db453"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mario DeFranco"
+    ],
+    "locator": "arXiv:2612.20192v1, Section 5.2, “Twin primes,” printed pp. 17–18, initial sieve and recurrence, literal prime pair in each closed interval, and prime indicator for pairs retained by the next sieve stage.",
+    "path": "README.md",
+    "prior_credit": "Mario DeFranco posed the questions in Section 5.2. At Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d, the declaration exists_twin_prime_analogue supplies a strictly interior pair of surviving primes for every admissible seed list and positive stage, and gives the prime indicator value one. The interior pair supplies both requested prime existences under the original closed interval convention.",
+    "revision": "b32a43025372e046527b5ca69c848cd856313b47",
+    "sha256": "d80792055c2026796c22c4ea2eedbf98f3240d4bd6a0a67f92924bd712e62078"
+  },
+  "source_digest": "d80792055c2026796c22c4ea2eedbf98f3240d4bd6a0a67f92924bd712e62078",
+  "sources": {
+    "README.md": {
+      "sha256": "d80792055c2026796c22c4ea2eedbf98f3240d4bd6a0a67f92924bd712e62078"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef DeFrancoSieveTarget.Admissible (ks : List ℕ) : Prop :=\n  2 ≤ ks.length ∧ ∀ k ∈ ks, 1 < k\n\ndef DeFrancoSieveTarget.PositiveMultiple (seeds : Finset ℕ) (x : ℤ) : Prop :=\n  ∃ k ∈ seeds, ∃ c : ℤ, 1 ≤ c ∧ x = c * (k : ℤ)\n\ndef DeFrancoSieveTarget.sift (A divisors : Finset ℕ) : Finset ℕ :=\n  A.filter fun x => ∀ k ∈ divisors, ¬ k ∣ x\n\nstructure DeFrancoSieveTarget.Stage where\n  modulus : ℕ\n  A : Finset ℕ\n  B : Finset ℕ\n\ndef DeFrancoSieveTarget.initial (ks : List ℕ) : DeFrancoSieveTarget.Stage :=\n  let a := Finset.Icc 1 ks.prod \\ ks.toFinset\n  ⟨ks.prod, a, DeFrancoSieveTarget.sift a ks.toFinset⟩\n\ndef DeFrancoSieveTarget.Stage.next (s : DeFrancoSieveTarget.Stage) :\n    DeFrancoSieveTarget.Stage :=\n  let modulus := s.modulus * s.B.prod id\n  let a := Finset.image₂ (fun b r => b + r * s.modulus) s.B\n    (Finset.range (modulus / s.modulus))\n  ⟨modulus, a, DeFrancoSieveTarget.sift a (s.B.erase 1)⟩\n\n/-- Internal index zero stores the first positive stage. -/\ndef DeFrancoSieveTarget.stage (ks : List ℕ) : ℕ → DeFrancoSieveTarget.Stage\n  | 0 => DeFrancoSieveTarget.initial ks\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).next\n\ndef DeFrancoSieveTarget.M (ks : List ℕ) : ℕ → ℕ\n  | 0 => 1\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).modulus\n\ndef DeFrancoSieveTarget.A (ks : List ℕ) : ℕ → Finset ℕ\n  | 0 => ∅\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).A\n\ndef DeFrancoSieveTarget.B (ks : List ℕ) : ℕ → Finset ℕ\n  | 0 => ∅\n  | j + 1 => (DeFrancoSieveTarget.stage ks j).B\n\n/-- Both exclusions and the offset difference are taken in the integers. -/\ndef DeFrancoSieveTarget.Witness (ks : List ℕ) (p q : ℕ) (r t₁ t₂ : ℤ) : Prop :=\n  0 < r ∧ 0 < t₁ ∧ 0 < t₂ ∧\n  (p : ℤ) = r * (DeFrancoSieveTarget.M ks 1 : ℤ) - t₁ ∧\n  (q : ℤ) = r * (DeFrancoSieveTarget.M ks 1 : ℤ) + t₂ ∧\n  t₂ - t₁ < (DeFrancoSieveTarget.M ks 1 : ℤ) ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset t₂ ∧\n  ¬ DeFrancoSieveTarget.PositiveMultiple ks.toFinset ((DeFrancoSieveTarget.M ks 1 : ℤ) - t₁)\n\ndef DeFrancoSieveTarget.TwinPrimeAnalogue (ks : List ℕ) (i p q : ℕ) : Prop :=\n  p.Prime ∧ q.Prime ∧\n  p ∈ DeFrancoSieveTarget.A ks i ∪ DeFrancoSieveTarget.A ks (i + 1) ∧\n  q ∈ DeFrancoSieveTarget.A ks (i + 1) ∧\n  ∃ r t₁ t₂ : ℤ, DeFrancoSieveTarget.Witness ks p q r t₁ t₂\n\n/-- The interval convention in §5.2 tests the second coordinate. -/\ndef DeFrancoSieveTarget.InInterval (ks : List ℕ) (i q : ℕ) : Prop :=\n  q ∈ Finset.Icc (DeFrancoSieveTarget.M ks i) (DeFrancoSieveTarget.M ks (i + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (ks : List ℕ) (i : ℕ), DeFrancoSieveTarget.Admissible ks → 1 ≤ i →\n    (∃ p q : ℕ, DeFrancoSieveTarget.TwinPrimeAnalogue ks i p q ∧\n      DeFrancoSieveTarget.InInterval ks i q) ∧\n    (∃ p q : ℕ, DeFrancoSieveTarget.TwinPrimeAnalogue ks i p q ∧\n      p ∈ DeFrancoSieveTarget.B ks (i + 1) ∧ q ∈ DeFrancoSieveTarget.B ks (i + 1) ∧\n      DeFrancoSieveTarget.InInterval ks i q)\n",
+    "state": "preparing",
+    "target_digest": "004b57a8d9fa0f15207e70e560f2e36f301469cbd3f2b0b3ff4fb993de4db453"
+  },
+  "target_id": "proposition"
+}
