@@ -23,11 +23,17 @@ private theorem positiveStageAgreement (ks : List ℕ) (j : ℕ) :
             (Finset.range (M ks (j + 2) / M ks (j + 1)))
         rw [hm, hb, hmNext]
       refine ⟨hmNext, haNext, Finset.ext fun x => ?_⟩
-      change
-        x ∈ (DeFrancoSieveTarget.A ks (j + 2)).filter
-          (fun n => ∀ k ∈ (DeFrancoSieveTarget.B ks (j + 1)).erase 1, ¬ k ∣ n) ↔
-        x ∈ (A ks (j + 2)).filter (fun n => ∀ k ∈ (B ks (j + 1)).erase 1, ¬ k ∣ n)
-      simp only [Finset.mem_filter, haNext, hb]
+      have hTargetMem :
+          x ∈ DeFrancoSieveTarget.B ks (j + 2) ↔
+            x ∈ DeFrancoSieveTarget.A ks (j + 2) ∧
+              ∀ k ∈ (DeFrancoSieveTarget.B ks (j + 1)).erase 1, ¬ k ∣ x :=
+        Finset.mem_filter
+      have hSourceMem :
+          x ∈ B ks (j + 2) ↔
+            x ∈ A ks (j + 2) ∧ ∀ k ∈ (B ks (j + 1)).erase 1, ¬ k ∣ x :=
+        Finset.mem_filter
+      apply hTargetMem.trans
+      simpa only [haNext, hb] using hSourceMem.symm
 
 open D5.S3.Arith.Primes.DeFrancoTwinPrimeAnalogue in
 theorem wishpool_solution : wishpool_target_prop := by
