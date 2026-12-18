@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "004b57a8d9fa0f15207e70e560f2e36f301469cbd3f2b0b3ff4fb993de4db453",
       "source": {
-        "revision": "fc87be1e615ef7df3d37d067d513b980b97f8c5b",
+        "revision": "b32a43025372e046527b5ca69c848cd856313b47",
         "path": "README.md",
-        "sha256": "3059bfd35f4141e24a4a14db53a1655cf38662c09e8871a85710245eb96cc823",
+        "sha256": "d80792055c2026796c22c4ea2eedbf98f3240d4bd6a0a67f92924bd712e62078",
         "authors": [
           "Mario DeFranco"
         ],
